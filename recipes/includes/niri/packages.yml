@@ -32,6 +32,8 @@ modules:
         - just
         - plymouth
         - plymouth-system-theme
+        - wl-copy
+        - tree
 
   - type: dnf
     repos:
