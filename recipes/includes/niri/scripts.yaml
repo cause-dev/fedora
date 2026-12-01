@@ -1,3 +1,0 @@
-type: script
-snippets:
-  - install -d -o root -g root -m 0755 /usr/local/sbin
