@@ -3,10 +3,6 @@
 
 modules:
   - type: dnf
-    repos:
-      cleanup: true
-      copr:
-        - jdxcode/mise
     install:
       packages:
         - fish
@@ -15,8 +11,6 @@ modules:
         - lsd
         - docker-compose
         - podman-docker
-        - mise
-        - libatomic # Dependency for mise
         - gcc # Dependency for rust compilation
         - libappindicator-gtk3 # Dependency for Proton VPN GUI
 

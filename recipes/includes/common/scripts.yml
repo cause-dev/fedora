@@ -1,3 +1,4 @@
 type: script
 snippets:
   - SYSTEMD_OFFLINE=1 dnf5 install -y proton-vpn-gnome-desktop
+  - curl -fsSL https://mise.run | MISE_INSTALL_PATH=/usr/bin/mise sh # mise installation
