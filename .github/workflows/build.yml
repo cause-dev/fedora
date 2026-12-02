@@ -1,10 +1,11 @@
-name: bluebuild
+name: fedora
 on:
   schedule:
     - cron: "37 17 * * 6"
   push:
     paths-ignore: # don't rebuild if only documentation has changed
       - "**.md"
+      - "LICENSE"
 
   pull_request:
   workflow_dispatch: # allow manually triggering builds
@@ -29,7 +30,7 @@ jobs:
           - recipe-niri.yml
     steps:
       # the build is fully handled by the reusable github action
-      - name: Build Custom Image
+      - name: Fedora Custom Image
         uses: blue-build/github-action@v1
         with:
           recipe: ${{ matrix.recipe }}
