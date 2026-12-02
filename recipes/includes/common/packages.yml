@@ -11,9 +11,3 @@ modules:
         - lsd
         - docker-compose
         - podman-docker
-        - libappindicator-gtk3 # Dependency for Proton VPN GUI
-
-  - type: dnf
-    install:
-      packages:
-        - https://repo.protonvpn.com/fedora-%OS_VERSION%-stable/protonvpn-stable-release/protonvpn-stable-release-1.0.5-1.noarch.rpm
