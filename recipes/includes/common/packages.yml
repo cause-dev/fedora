@@ -11,3 +11,4 @@ modules:
         - lsd
         - docker-compose
         - podman-docker
+        - libatomic # Dependency for nodejs
