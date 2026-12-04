@@ -1,0 +1,43 @@
+// Niri window rules (/etc/niri/window-rules.kdl).
+// Inspect live window app-id and title values inside Niri with: `niri msg windows`
+// Reference: https://niri-wm.github.io/niri/Configuration:-Window-Rules
+
+// ── Global Appearance ─────────────────────────────────────────
+// Apply 10px rounded corners and clip window content to match Niri's focus ring/border.
+window-rule {
+    geometry-corner-radius 10
+    clip-to-geometry true
+}
+
+// ── Floating Windows & Popups ─────────────────────────────────
+// Float Noctalia standalone windows (settings, dialogs).
+window-rule {
+    match app-id=r#"^dev\.noctalia\.Noctalia$"#
+    open-floating true
+}
+
+// Float Firefox Picture-in-Picture windows (matches both native "firefox" and Flatpak "org.mozilla.firefox").
+window-rule {
+    match app-id=r#"firefox$"# title="^Picture-in-Picture$"
+    open-floating true
+}
+
+// Float the Ptyxis htop monitor window launched via Ctrl+Shift+Escape.
+window-rule {
+    match app-id=r#"^org\.gnome\.Ptyxis$"# title="^htop$"
+    open-floating true
+    default-column-width { proportion 0.65; }
+    default-window-height { proportion 0.7; }
+}
+
+// ── Tiled Application Sizing ──────────────────────────────────
+// Open main browser and editor windows at 90% viewport width instead of the 50% default.
+window-rule {
+    match app-id=r#"^org\.mozilla\.firefox$"#
+    default-column-width { proportion 0.9; }
+}
+
+window-rule {
+    match app-id=r#"^dev\.zed\.Zed$"#
+    default-column-width { proportion 0.9; }
+}
