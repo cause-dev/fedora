@@ -1,0 +1,215 @@
+[bar.default]
+position = "top"
+enabled = true
+margin_ends = 0
+margin_edge = 0
+radius = 0
+radius_top_left = 0
+radius_top_right = 0
+radius_bottom_left = 0
+radius_bottom_right = 0
+concave_edge_corners = false
+widget_spacing = 6
+
+# Pill capsules
+capsule = true
+capsule_fill = "surface_container"
+capsule_thickness = 0.76
+capsule_opacity = 1.0
+
+# Bar layout
+start  = ["control-center", "workspaces", "active_window"]
+center = ["clock", "media"]
+end    = ["tray", "group:net", "group:system", "session"]
+font_family = "Adwaita Sans"
+font_weight = 600
+
+# Pill 1: Wi-Fi icon + live download speed
+[[bar.default.capsule_group]]
+id = "net"
+members = ["net_down", "network"]
+fill = "surface_container"
+padding = 6.0
+opacity = 1.0
+widget_spacing = 10
+
+# Pill 2: Volume + Brightness + Battery
+[[bar.default.capsule_group]]
+id = "system"
+members = ["volume", "brightness", "battery"]
+fill = "surface_container"
+padding = 6.0
+opacity = 1.0
+widget_spacing = 8
+
+# ── Left (start) ──────────────────────────────────────────────
+[widget.control-center]
+glyph = "noctalia"
+
+[widget.workspaces]
+# style = "regular"
+
+[widget.active_window]
+display = "icon_and_text"
+min_length = 80
+max_length = 260
+title_scroll = "on_hover"
+show_empty_label = false
+
+# ── Center ────────────────────────────────────────────────────
+[widget.clock]
+format = "{:%a %d %b · %I:%M %p}"  # e.g. "Sat 21 Nov · 01:25 AM"
+tooltip_format = "{:%A, %B %d, %Y}"
+
+[widget.media]
+artist_first = true
+hide_when_no_media = true
+max_length = 220
+title_scroll = "on_hover"
+
+# ── Right (end) ───────────────────────────────────────────────
+[widget.network]
+show_label = false
+vpn_status = "replace"
+
+[widget.net_down]
+type = "sysmon"
+stat = "net_rx"
+visualization = "none"
+network_speed_unit = "auto"
+show_value = true
+
+[widget.volume]
+device = "output"
+show_glyph = true
+show_label = true
+
+[widget.brightness]
+show_glyph = true
+show_label = true
+
+[brightness]
+enable_ddcutil = false
+minimum_brightness = 0.2
+
+[calendar]
+enabled = true
+
+[control_center.media]
+show_visualizer = false
+
+[desktop_widgets]
+enabled = false
+
+
+[widget.battery]
+device = "auto"
+display_mode = "graphic"
+show_label = true
+label_content = "percent"
+
+[widget.session]
+glyph = "shutdown"
+
+[system.monitor]
+network_poll_seconds = 1.0
+
+[idle]
+behavior_order = ["lock", "suspend"]
+pre_action_fade_seconds = 5.0
+
+[bluetooth]
+connect_when_enabled = true
+
+[idle.behavior.lock]
+enabled = true
+timeout = 600
+action = "lock"
+
+[idle.behavior.suspend]
+enabled = true
+timeout = 660
+action = "suspend"
+
+[lockscreen]
+enabled = true
+lock_before_suspend = true
+fingerprint = false
+monitors = [ "eDP-1" ]
+
+[lockscreen_widgets]
+enabled = true
+schema_version = 2
+widget_order = [ "lockscreen-login-box@eDP-1" ]
+
+    [lockscreen_widgets.grid]
+    cell_size = 16
+    major_interval = 4
+    visible = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@eDP-1"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 768.0
+    cy = 682.0
+    output = "eDP-1"
+    placement_height = 864.0
+    placement_width = 1536.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@eDP-1".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_media_controls = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+
+[hooks]
+battery_charging = "noctalia msg power-set performance"
+battery_plugged     = "noctalia msg power-set performance"
+battery_discharging = "noctalia msg power-set balanced"
+started = "grep -qx 1 /sys/class/power_supply/*/online 2>/dev/null && noctalia msg power-set performance || noctalia msg power-set balanced"
+
+[audio]
+colorize_icons = true
+enable_overdrive = true
+spectrum_frame_rate = 30
+
+[shell]
+external_ip_enabled = false
+font_family = "Adwaita Sans"
+niri_overview_close_on_launch_enabled = true
+niri_overview_type_to_launch_enabled = true
+panel_anchor_bar = "default"
+polkit_agent = true
+polkit_colorize_icons = true
+
+    [shell.greeter_sync]
+    auto_sync = true
+
+    [shell.panel]
+    open_near_click_control_center = true
+    transparency_mode = "glass"
+
+    [theme]
+    builtin = "Dracula"
+    community_palette = "Oxocarbon"
+    source = "wallpaper"
+    wallpaper_scheme = "m3-rainbow"
+
+        [theme.templates]
+        builtin_ids = [ "gtk3", "gtk4", "niri" ]
+        community_ids = [ "obsidian", "zed" ]
