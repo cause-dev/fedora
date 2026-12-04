@@ -1,0 +1,39 @@
+// Noctalia-generated Niri theme colors (/etc/niri/noctalia.kdl).
+// Included at the end of config.kdl so these palette values override the fallback colors in layout.kdl.
+// Note: When Noctalia's built-in "niri" template is active, Noctalia updates ~/.config/niri/noctalia.kdl dynamically.
+
+layout {
+    // Active/inactive focus ring colors around the currently focused column.
+    focus-ring {
+        active-color   "#abc7ff"
+        inactive-color "#131313"
+        urgent-color   "#ffb4ab"
+    }
+
+    // Window border colors (active only if `border` is enabled in layout.kdl).
+    border {
+        active-color   "#abc7ff"
+        inactive-color "#131313"
+        urgent-color   "#ffb4ab"
+    }
+
+    // Vertical tab indicator colors when a column is in tabbed display mode (Mod+W).
+    tab-indicator {
+        active-color   "#abc7ff"
+        inactive-color "#06458e"
+        urgent-color   "#ffb4ab"
+    }
+
+    // Semi-transparent drop-zone preview shown when dragging/moving a window into a new position.
+    insert-hint {
+        color "#abc7ff80"
+    }
+}
+
+// Highlight colors for Niri's built-in recent-windows switcher.
+recent-windows {
+    highlight {
+        active-color "#abc7ff"
+        urgent-color "#ffb4ab"
+    }
+}

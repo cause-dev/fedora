@@ -1,0 +1,16 @@
+// Application launch keybindings (/etc/niri/binds/application.kdl).
+// Included at the end of /etc/niri/binds.kdl.
+
+binds {
+    // Open a new Ptyxis terminal window.
+    Mod+T hotkey-overlay-title="Open a Terminal: ptyxis" { spawn "ptyxis"; }
+
+    // Launch Firefox in a new window (Flatpak build).
+    Mod+B hotkey-overlay-title="Open Browser: Firefox" { spawn-sh "flatpak run org.mozilla.firefox --new-window"; }
+
+    // Open a floating Ptyxis window running htop (matched by window-rules.kdl).
+    Ctrl+Shift+Escape hotkey-overlay-title="Open System Monitor: htop" { spawn "ptyxis" "--new-window" "--title=htop" "--" "htop"; }
+
+    // Open Nautilus file manager.
+    Mod+E hotkey-overlay-title="Open File Manager: nautilus" { spawn "nautilus"; }
+}

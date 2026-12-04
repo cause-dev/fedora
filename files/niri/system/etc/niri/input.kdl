@@ -1,0 +1,42 @@
+// Niri input device configuration (/etc/niri/input.kdl).
+// Reference: https://niri-wm.github.io/niri/Configuration:-Input
+
+input {
+    // Focus windows under the cursor unless a column scroll would exceed 95% of the viewport.
+    focus-follows-mouse max-scroll-amount="95%"
+
+    // Move the pointer to the center of a newly focused window or output.
+    warp-mouse-to-focus
+
+    keyboard {
+        // Leave xkb empty to inherit layout/keymap settings from org.freedesktop.locale1 (localectl).
+        xkb {
+            // layout "us"
+            // options "ctrl:nocaps"
+        }
+
+        // Enable NumLock automatically when Niri starts.
+        numlock
+    }
+
+    touchpad {
+        tap               // Tap-to-click
+        dwt               // Disable-while-typing
+        dwtp              // Disable-while-trackpointing
+        natural-scroll    // Reverse scroll direction (finger motion matches content)
+        // accel-speed 0.2
+        // accel-profile "flat"
+        // scroll-method "two-finger"
+        // disabled-on-external-mouse
+    }
+
+    mouse {
+        // natural-scroll
+        // accel-speed 0.2
+        // accel-profile "flat"
+    }
+
+    trackpoint {
+        // middle-emulation
+    }
+}
