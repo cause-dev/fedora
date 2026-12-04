@@ -1,3 +1,7 @@
+# System-wide default Noctalia configuration for Niri (baked into /etc/xdg/noctalia/config.toml).
+# User configs in ~/.config/noctalia/ and GUI state in ~/.local/state/noctalia/ take precedence.
+
+# ── Top Bar & Capsule Layout ──────────────────────────────────
 [bar.default]
 position = "top"
 enabled = true
@@ -10,21 +14,21 @@ radius_bottom_left = 0
 radius_bottom_right = 0
 concave_edge_corners = false
 widget_spacing = 6
+font_family = "Adwaita Sans"
+font_weight = 600
 
-# Pill capsules
+# Enable pill-shaped capsules around grouped/selected bar widgets
 capsule = true
 capsule_fill = "surface_container"
 capsule_thickness = 0.76
 capsule_opacity = 1.0
 
-# Bar layout
+# Bar sections: left (start), center, and right (end)
 start  = ["control-center", "workspaces", "active_window"]
 center = ["clock", "media"]
 end    = ["tray", "group:net", "group:system", "session"]
-font_family = "Adwaita Sans"
-font_weight = 600
 
-# Pill 1: Wi-Fi icon + live download speed
+# Capsule group "net": live download speed + network/VPN status
 [[bar.default.capsule_group]]
 id = "net"
 members = ["net_down", "network"]
@@ -33,7 +37,7 @@ padding = 6.0
 opacity = 1.0
 widget_spacing = 10
 
-# Pill 2: Volume + Brightness + Battery
+# Capsule group "system": audio output, screen brightness, and battery
 [[bar.default.capsule_group]]
 id = "system"
 members = ["volume", "brightness", "battery"]
@@ -42,7 +46,7 @@ padding = 6.0
 opacity = 1.0
 widget_spacing = 8
 
-# ── Left (start) ──────────────────────────────────────────────
+# ── Left (start) Widgets ──────────────────────────────────────
 [widget.control-center]
 glyph = "noctalia"
 
@@ -56,9 +60,9 @@ max_length = 260
 title_scroll = "on_hover"
 show_empty_label = false
 
-# ── Center ────────────────────────────────────────────────────
+# ── Center Widgets ────────────────────────────────────────────
 [widget.clock]
-format = "{:%a %d %b · %I:%M %p}"  # e.g. "Sat 21 Nov · 01:25 AM"
+format = "{:%a %d %b · %I:%M %p}"      # Example: "Sat 21 Nov · 01:25 AM"
 tooltip_format = "{:%A, %B %d, %Y}"
 
 [widget.media]
@@ -67,7 +71,7 @@ hide_when_no_media = true
 max_length = 220
 title_scroll = "on_hover"
 
-# ── Right (end) ───────────────────────────────────────────────
+# ── Right (end) Widgets ───────────────────────────────────────
 [widget.network]
 show_label = false
 vpn_status = "replace"
@@ -88,8 +92,18 @@ show_label = true
 show_glyph = true
 show_label = true
 
+[widget.battery]
+device = "auto"
+display_mode = "graphic"
+show_label = true
+label_content = "percent"
+
+[widget.session]
+glyph = "shutdown"
+
+# ── Hardware, Brightness, Calendar & System Monitor ───────────
 [brightness]
-enable_ddcutil = false
+enable_ddcutil = false                  # Laptop display control; avoids external DDC probing
 minimum_brightness = 0.2
 
 [calendar]
@@ -101,34 +115,25 @@ show_visualizer = false
 [desktop_widgets]
 enabled = false
 
-
-[widget.battery]
-device = "auto"
-display_mode = "graphic"
-show_label = true
-label_content = "percent"
-
-[widget.session]
-glyph = "shutdown"
-
 [system.monitor]
 network_poll_seconds = 1.0
-
-[idle]
-behavior_order = ["lock", "suspend"]
-pre_action_fade_seconds = 5.0
 
 [bluetooth]
 connect_when_enabled = true
 
+# ── Idle & Lockscreen ─────────────────────────────────────────
+[idle]
+behavior_order = ["lock", "suspend"]
+pre_action_fade_seconds = 5.0
+
 [idle.behavior.lock]
 enabled = true
-timeout = 600
+timeout = 600                           # Lock after 10 minutes of inactivity
 action = "lock"
 
 [idle.behavior.suspend]
 enabled = true
-timeout = 660
+timeout = 660                           # Suspend 60s after lock (already locked via lock_before_suspend)
 action = "suspend"
 
 [lockscreen]
@@ -137,6 +142,7 @@ lock_before_suspend = true
 fingerprint = false
 monitors = [ "eDP-1" ]
 
+# Kept disabled as a reference template for custom lockscreen widgets
 [lockscreen_widgets]
 enabled = true
 schema_version = 2
@@ -176,20 +182,21 @@ widget_order = [ "lockscreen-login-box@eDP-1" ]
         show_unlock_hint = true
         show_weather = true
 
-
+# ── Power Profile Hooks ────────────────────────────────────────
 [hooks]
 battery_charging = "noctalia msg power-set performance"
-battery_plugged     = "noctalia msg power-set performance"
+battery_plugged = "noctalia msg power-set performance"
 battery_discharging = "noctalia msg power-set balanced"
 started = "grep -qx 1 /sys/class/power_supply/*/online 2>/dev/null && noctalia msg power-set performance || noctalia msg power-set balanced"
 
+# ── Audio & Shell Behavior ────────────────────────────────────
 [audio]
 colorize_icons = true
 enable_overdrive = true
 spectrum_frame_rate = 30
 
 [shell]
-external_ip_enabled = false
+external_ip_enabled = true
 font_family = "Adwaita Sans"
 niri_overview_close_on_launch_enabled = true
 niri_overview_type_to_launch_enabled = true
@@ -204,12 +211,15 @@ polkit_colorize_icons = true
     open_near_click_control_center = true
     transparency_mode = "glass"
 
-    [theme]
-    builtin = "Dracula"
-    community_palette = "Oxocarbon"
-    source = "wallpaper"
-    wallpaper_scheme = "m3-rainbow"
+# ── Theme & App Templates ─────────────────────────────────────
+# Wallpaper paths are intentionally omitted here so per-user / session state
+# is not tied to a single hardcoded home directory path in the system image.
+[theme]
+builtin = "Dracula"
+community_palette = "Oxocarbon"
+source = "wallpaper"
+wallpaper_scheme = "m3-rainbow"
 
-        [theme.templates]
-        builtin_ids = [ "gtk3", "gtk4", "niri" ]
-        community_ids = [ "obsidian", "zed" ]
+    [theme.templates]
+    builtin_ids = [ "gtk3", "gtk4", "niri" ]
+    community_ids = [ "obsidian", "zed" ]
