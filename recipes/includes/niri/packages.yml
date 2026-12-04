@@ -22,6 +22,8 @@ modules:
         - oo7-cli
         - gcr
         - just
+        - brightnessctl
+        - playerctl
 
   - type: dnf
     repos:
