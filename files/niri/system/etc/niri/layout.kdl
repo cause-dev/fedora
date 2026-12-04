@@ -1,0 +1,62 @@
+// Niri layout, focus ring, border, shadow, and layer-rule configuration (/etc/niri/layout.kdl).
+// Note: noctalia.kdl is included after this file and overrides focus-ring/border/indicator colors.
+// Reference: https://niri-wm.github.io/niri/Configuration:-Layout
+
+layout {
+    // Spacing between columns/windows and around screen edges in logical pixels.
+    gaps 16
+
+    // Keep newly focused off-screen columns aligned to the screen edge rather than centering ("always" or "on-overflow").
+    center-focused-column "never"
+
+    // Keep the workspace backdrop transparent so Noctalia's wallpaper/overview shows through cleanly.
+    background-color "transparent"
+
+    // Width presets cycled via Mod+R / Mod+Shift+R (fractions of available width after gaps).
+    preset-column-widths {
+        proportion 0.33333
+        proportion 0.5
+        proportion 0.66667
+    }
+
+    // Default width assigned to newly opened columns.
+    default-column-width { proportion 0.5; }
+
+    // Highlight only the active window's column/container (overridden by noctalia.kdl colors when loaded).
+    focus-ring {
+        width 2
+        active-color "#7fc823"
+        inactive-color "#505050"
+    }
+
+    // Persistent window border (disabled by default; enable and disable focus-ring if preferred).
+    border {
+        off
+        width 2
+        active-color "#ffc87f"
+        inactive-color "#505050"
+        urgent-color "#9b0000"
+    }
+
+    // Window drop shadow styling (enable with `on` if you want shadows on floating/tiled windows).
+    shadow {
+        softness 30
+        spread 5
+        offset x=0 y=5
+        color "#0007"
+    }
+
+    // Optional outer screen margins (struts) in logical pixels.
+    struts {
+        // left 64
+        // right 64
+        // top 64
+        // bottom 64
+    }
+}
+
+// Keep Noctalia's overview layer integrated inside the compositor backdrop.
+layer-rule {
+    match namespace="^noctalia-overview"
+    place-within-backdrop true
+}

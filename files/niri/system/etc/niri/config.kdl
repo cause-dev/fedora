@@ -1,0 +1,32 @@
+// System-wide Niri configuration (/etc/niri/config.kdl).
+// User overrides in ~/.config/niri/config.kdl take precedence over this file.
+
+// ── Startup & UI Behavior ─────────────────────────────────────
+// Launch the Noctalia shell (top bar, launcher, notifications, lockscreen) on session start.
+spawn-at-startup "noctalia"
+
+// Ask applications to omit client-side titlebars so Niri's focus ring and rounded corners render cleanly.
+prefer-no-csd
+
+// Do not show the keybinding cheat-sheet overlay automatically on login.
+hotkey-overlay {
+    skip-at-startup
+}
+
+// Save screenshots to the user's Pictures/Screenshots directory (created automatically if missing).
+screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
+
+// ── Wayland / Desktop Portal Interoperability ─────────────────
+debug {
+    // Allow Noctalia notifications and launcher actions to focus/activate windows reliably.
+    honor-xdg-activation-with-invalid-serial
+}
+
+// ── Modular Configuration Includes ──────────────────────────
+// Paths resolve relative to /etc/niri/.
+// Order matters: later files override matching settings (noctalia.kdl overrides layout.kdl colors).
+include "input.kdl"
+include "window-rules.kdl"
+include "layout.kdl"
+include "binds.kdl"
+include "noctalia.kdl"
