@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=https://schema.blue-build.org/recipe-v1.json
+name: fedora-cosmic
+description: Personal Fedora COSMIC atomic image built with BlueBuild.
+
+base-image: quay.io/fedora-atomic-desktops-preview/cosmic-atomic
+image-version: 45
+
+modules:
+  - type: files
+    files:
+      - source: cosmic/system
+        destination: /
+
+  - from-file: includes/common/packages.yml
+  - from-file: includes/common/fonts.yml
+  - from-file: includes/common/scripts.yml
+  - from-file: includes/common/flatpaks.yml
+  - from-file: includes/common/systemd.yml
+
+  - type: initramfs
+  - type: signing
